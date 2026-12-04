@@ -1,0 +1,29 @@
+name: fetch-images
+on:
+  push:
+    paths:
+      - '.github/workflows/fetch-images.yml'
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and resize images
+        run: |
+          if ! command -v convert >/dev/null; then sudo apt-get update && sudo apt-get install -y imagemagick; fi
+          mkdir -p images
+          curl -fsSL -o /tmp/portrait.png "https://media.licdn.com/dms/image/v2/D5603AQEbLt8MszPfOw/profile-displayphoto-crop_800_800/B56Z42ozqyIoAI-/0/1779033129335?e=1798070400&v=beta&t=0CMAtHxQcQGUKRMp52MMOIkuvcSjn8PL5NFnwT0M1b4"
+          curl -fsSL -o /tmp/scan.jpg "https://media.licdn.com/dms/image/v2/D4E2DAQH8uaE1vK3fdQ/profile-treasury-image-shrink_480_480/B4EZ7gKSixJEAU-/0/1781877255970?e=1797008400&v=beta&t=6jaLon_UmXegKYteHHUIe8XkEP7ZygaehkADUcdAAxo"
+          convert /tmp/portrait.png -background white -flatten -resize 400x400 -quality 88 images/james-keppeler.jpg
+          convert /tmp/scan.jpg -background white -flatten -quality 90 images/kandingan-scanning.jpg
+          ls -l images
+      - name: Commit images and remove this workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/fetch-images.yml
+          git add images
+          git commit -m "Add portrait and project image"
+          git push
