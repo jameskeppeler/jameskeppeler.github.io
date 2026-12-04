@@ -29,9 +29,12 @@ jobs:
           curl -fsSL -o /tmp/p/bhf.jpg https://heva.as.uky.edu/sites/default/files/educelab_bhf_hero.jpg
           curl -fsSL -o /tmp/p/hd.jpg https://heva.as.uky.edu/sites/default/files/HelmsDeep_3D_scanning.jpg
           # Butts Hill: keep the lower part of the aerial view (no logo strip), centred
-          convert /tmp/p/bhf.jpg -gravity south -crop 970x388+0+0 +repage -strip -quality 82 images/butts-hill-aerial.jpg
-          convert /tmp/p/hd.jpg -auto-orient -resize 1000x -strip -quality 80 images/helms-deep-scanning.jpg
-          identify images/butts-hill-aerial.jpg images/helms-deep-scanning.jpg
+          if command -v magick >/dev/null; then IM="magick"; else
+            command -v convert >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; }
+            IM="convert"; fi
+          $IM /tmp/p/bhf.jpg -gravity south -crop 970x388+0+0 +repage -strip -quality 82 images/butts-hill-aerial.jpg
+          $IM /tmp/p/hd.jpg -auto-orient -resize 1000x -strip -quality 80 images/helms-deep-scanning.jpg
+          ls -l images
 
       - name: Commit the files and remove this workflow
         run: |
