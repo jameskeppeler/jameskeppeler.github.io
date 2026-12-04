@@ -12,20 +12,18 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
     steps:
-      - name: Fetch Figure 2 of Keppeler et al. 2025 (Heritage 8, 430; CC BY) and crop panel b
+      - name: Fetch Figure 2 of Keppeler et al. 2025 (Heritage 8, 430; CC BY) and crop the south part of panel b
         run: |
           curl -fsSL -A "Mozilla/5.0" -o /tmp/fig2.png https://mdpi-res.com/heritage/heritage-08-00430/article_deploy/html/images/heritage-08-00430-g002.png
           if command -v magick >/dev/null; then IM="magick"; else
             command -v convert >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; }
             IM="convert"; fi
-          $IM /tmp/fig2.png -crop 1440x890+1615+140 +repage -resize 760x -strip -quality 82 /tmp/butts-hill-lidar.jpg
-          ls -l /tmp/butts-hill-lidar.jpg
+          $IM /tmp/fig2.png -crop 1290x870+1580+1290 +repage -resize 760x -strip -quality 82 /tmp/butts-hill-south.jpg
+          ls -l /tmp/butts-hill-south.jpg
 
-      - name: Commit through the GitHub API, then remove the unused photo and this workflow
+      - name: Commit through the GitHub API and remove the north crop
         run: |
-          jq -n --arg c "$(base64 -w0 /tmp/butts-hill-lidar.jpg)" '{message:"Add Butts Hill LiDAR and Clinton Plan overlay (Keppeler et al. 2025, Heritage, CC BY)", content:$c, branch:"main"}' > /tmp/put.json
-          gh api -X PUT "repos/$REPO/contents/images/butts-hill-lidar.jpg" --input /tmp/put.json > /dev/null
-          for f in images/butts-hill-aerial.jpg .github/workflows/add-lidar.yml; do
-            sha=$(gh api "repos/$REPO/contents/$f?ref=main" --jq .sha)
-            gh api -X DELETE "repos/$REPO/contents/$f" -f message="Remove $f" -f sha="$sha" -f branch=main > /dev/null || echo "could not remove $f"
-          done
+          jq -n --arg c "$(base64 -w0 /tmp/butts-hill-south.jpg)" '{message:"Add Butts Hill south fort: Clinton plan over LiDAR (Keppeler et al. 2025, Heritage, CC BY)", content:$c, branch:"main"}' > /tmp/put.json
+          gh api -X PUT "repos/$REPO/contents/images/butts-hill-south.jpg" --input /tmp/put.json > /dev/null
+          f=images/butts-hill-lidar.jpg
+          sha=$(gh api "repos/$REPO/contents/$f?ref=main" --jq .sha) && gh api -X DELETE "repos/$REPO/contents/$f" -f message="Remove $f" -f sha="$sha" -f branch=main > /dev/null || echo "could not remove $f"
