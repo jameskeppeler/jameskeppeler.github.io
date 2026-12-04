@@ -1,4 +1,4 @@
-name: Add Butts Hill LiDAR figure
+name: Prepare website images
 on:
   push:
     paths:
@@ -6,24 +6,24 @@ on:
 permissions:
   contents: write
 jobs:
-  lidar:
+  images:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
     steps:
-      - name: Fetch Figure 2 of Keppeler et al. 2025 (Heritage 8, 430; CC BY) and crop the south part of panel b
+      - name: Crop and compress the Escalon photo for the project card
         run: |
-          curl -fsSL -A "Mozilla/5.0" -o /tmp/fig2.png https://mdpi-res.com/heritage/heritage-08-00430/article_deploy/html/images/heritage-08-00430-g002.png
+          curl -fsSL -o /tmp/IMG_9617.jpg "https://raw.githubusercontent.com/$REPO/main/images/IMG_9617.jpg"
           if command -v magick >/dev/null; then IM="magick"; else
             command -v convert >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; }
             IM="convert"; fi
-          $IM /tmp/fig2.png -crop 1290x870+1580+1290 +repage -resize 760x -strip -quality 82 /tmp/butts-hill-south.jpg
-          ls -l /tmp/butts-hill-south.jpg
+          $IM /tmp/IMG_9617.jpg -auto-orient -crop 4898x2824+0+212 +repage -resize 900x -strip -quality 78 /tmp/escalon-cave.jpg
+          ls -l /tmp/escalon-cave.jpg
 
-      - name: Commit through the GitHub API and remove the north crop
+      - name: Commit through the GitHub API and remove the full-size original
         run: |
-          jq -n --arg c "$(base64 -w0 /tmp/butts-hill-south.jpg)" '{message:"Add Butts Hill south fort: Clinton plan over LiDAR (Keppeler et al. 2025, Heritage, CC BY)", content:$c, branch:"main"}' > /tmp/put.json
-          gh api -X PUT "repos/$REPO/contents/images/butts-hill-south.jpg" --input /tmp/put.json > /dev/null
-          f=images/butts-hill-lidar.jpg
-          sha=$(gh api "repos/$REPO/contents/$f?ref=main" --jq .sha) && gh api -X DELETE "repos/$REPO/contents/$f" -f message="Remove $f" -f sha="$sha" -f branch=main > /dev/null || echo "could not remove $f"
+          jq -n --arg c "$(base64 -w0 /tmp/escalon-cave.jpg)" '{message:"Add cropped Escalon photo for the Kandingan project card", content:$c, branch:"main"}' > /tmp/put.json
+          gh api -X PUT "repos/$REPO/contents/images/escalon-cave.jpg" --input /tmp/put.json > /dev/null
+          f=images/IMG_9617.jpg
+          sha=$(gh api "repos/$REPO/contents/$f?ref=main" --jq .sha) && gh api -X DELETE "repos/$REPO/contents/$f" -f message="Remove full-size original $f (cropped copy added)" -f sha="$sha" -f branch=main > /dev/null || echo "could not remove $f"
