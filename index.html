@@ -71,105 +71,192 @@
 }
 </script>
 
+<link rel="preload" href="fonts/literata-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root {
-    --ink: #1f2328;
-    --muted: #59636e;
-    --rule: #d8dee4;
-    --accent: #1f4e79;
-    --bg: #fbfbf9;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 17px/1.6 Georgia, "Times New Roman", serif;
-  }
-  main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.5rem 4rem; }
-  header { border-bottom: 1px solid var(--rule); padding-bottom: 1.5rem; margin-bottom: 2rem; }
-  h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 .4rem; font-weight: normal; letter-spacing: .01em; }
-  .role { margin: 0; color: var(--muted); font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: .95rem; }
-  nav { margin-top: 1rem; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: .9rem; }
-  nav a { margin-right: 1rem; }
-  h2 {
-    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: .8rem; text-transform: uppercase; letter-spacing: .12em;
-    color: var(--muted); margin: 2.5rem 0 .8rem; font-weight: 600;
-  }
-  p { margin: 0 0 1rem; }
-  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
-  ul.plain { list-style: none; padding: 0; margin: 0; }
-  ul.plain li { margin-bottom: .9rem; }
-  .pub .venue { font-style: italic; }
-  .meta { color: var(--muted); font-size: .92rem; }
-  dl.methods { display: grid; grid-template-columns: 11rem 1fr; gap: .45rem 1rem; margin: 0; }
-  dl.methods dt { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: .9rem; color: var(--muted); padding-top: .15rem; }
-  dl.methods dd { margin: 0; }
-  .masthead { display: flex; gap: 1.4rem; align-items: center; }
-  .portrait { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; flex: none; }
-  h3 { font-size: 1.1rem; font-weight: normal; margin: 1.6rem 0 .3rem; }
-  h3 .when { color: var(--muted); font-size: .9rem; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
-  figure { margin: .6rem 0 1rem; }
-  figure img { width: 100%; max-width: 30rem; height: auto; border-radius: 4px; display: block; }
-  figcaption { color: var(--muted); font-size: .85rem; margin-top: .3rem; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
-  .cv-form { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; margin: .4rem 0 .6rem; }
-  .cv-form button { font: 600 .9rem -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; color: #fff; background: var(--accent); border: 0; border-radius: 4px; padding: .65rem 1.1rem; cursor: pointer; }
-  .cv-form button:disabled { background: #8d9aa8; cursor: wait; }
-  footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .85rem; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
-  @media (max-width: 34rem) {
-    .masthead { flex-direction: column; align-items: flex-start; }
-    dl.methods { grid-template-columns: 1fr; }
-    dl.methods dd { margin-bottom: .6rem; }
-  }
+@font-face { font-family: "Literata"; src: url("fonts/literata-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata-latin-wght-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("fonts/barlow-semi-condensed-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Barlow Semi Condensed"; src: url("fonts/barlow-semi-condensed-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+
+:root {
+  --paper: #fbfcfa;
+  --ink: #1f2a26;
+  --muted: #56645d;
+  --rule: #d6ddd8;
+  --green: #2c6a4e;
+  --green-dark: #22543d;
+  --tint: #eaf1ec;
+  --serif: "Literata", Georgia, "Times New Roman", serif;
+  --label: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.65 var(--serif); }
+a { color: var(--green); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--green-dark); }
+:focus-visible { outline: 3px solid #e0a526; outline-offset: 2px; border-radius: 2px; }
+p { margin: 0 0 1rem; }
+
+.wrap { max-width: 58rem; margin: 0 auto; padding: 0 1.5rem; }
+.text { max-width: 41rem; }
+
+/* header */
+.hero { padding: 3.2rem 0 2.2rem; }
+.hero-grid { display: grid; grid-template-columns: auto 1fr; gap: 1.8rem; align-items: center; }
+.portrait { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; display: block; border: 4px solid #fff; box-shadow: 0 0 0 1px var(--rule); }
+h1 { font-weight: 600; font-size: clamp(2.2rem, 5vw, 3.1rem); line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 .5rem; }
+.role { font: 500 1.12rem/1.4 var(--label); color: var(--muted); margin: 0 0 1.1rem; max-width: 34rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: .9rem; }
+.btn { font: 600 1rem/1 var(--label); letter-spacing: .01em; text-decoration: none; padding: .7rem 1.15rem; border-radius: 5px; border: 1.5px solid var(--green); }
+.btn-solid { background: var(--green); color: #fff; }
+.btn-solid:hover { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
+.btn-line { color: var(--green); background: transparent; }
+.btn-line:hover { background: var(--tint); }
+.profiles { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: 0; padding: 0; list-style: none; font: 500 1rem var(--label); }
+
+.strata { display: block; width: 100%; height: 44px; }
+
+/* sections */
+section { padding: 2.6rem 0 .6rem; }
+h2 { font-weight: 600; font-size: 1.55rem; line-height: 1.2; margin: 0 0 1.1rem; }
+h3 { font-weight: 600; font-size: 1.12rem; line-height: 1.3; margin: 0 0 .2rem; }
+.when { font: 500 .98rem var(--label); color: var(--muted); margin: 0 0 .55rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: .45rem; list-style: none; padding: 0; margin: 1.3rem 0 0; }
+.tags li { font: 500 .95rem/1 var(--label); color: var(--green-dark); background: var(--tint); padding: .45rem .7rem; border-radius: 999px; }
+
+/* projects */
+.projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+.project { border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.project-visual { position: relative; height: 230px; overflow: hidden; background: var(--tint); border-bottom: 1px solid var(--rule); }
+.project-visual img, .project-visual svg { width: 100%; height: 100%; display: block; object-fit: cover; }
+.project-visual img { filter: brightness(1.15); }
+.project-visual.dark { background: #000; }
+.project-visual img.contain { object-fit: contain; filter: none; }
+.project-visual.map { background: #cdcdcd; }
+.project-visual img.lift { filter: brightness(1.35); object-position: 50% 50%; }
+.photo-note { position: absolute; left: .6rem; bottom: .55rem; font: 500 .85rem/1 var(--label); color: #fff; background: rgba(20, 28, 24, .62); padding: .3rem .5rem; border-radius: 3px; }
+.project-body { padding: 1.05rem 1.2rem 1.15rem; font-size: 1rem; }
+.project-body p:last-child { margin-bottom: 0; }
+
+/* methods */
+dl.methods { display: grid; grid-template-columns: 11.5rem 1fr; gap: .7rem 1.4rem; margin: 0; align-items: baseline; }
+dl.methods dt { font: 600 1.02rem/1.5 var(--label); color: var(--ink); }
+dl.methods dd { margin: 0; }
+
+/* publications and talks */
+.refs { list-style: none; padding: 0; margin: 0; max-width: 46rem; }
+.refs li { padding: .9rem 0; border-top: 1px solid var(--rule); }
+.refs li:first-child { border-top: 0; padding-top: 0; }
+.ref-title { font-weight: 500; margin: 0 0 .25rem; }
+.ref-meta { color: var(--muted); font-size: .95rem; margin: 0; }
+details { margin-top: .4rem; }
+summary { cursor: pointer; font: 600 1rem var(--label); color: var(--green); padding: .4rem 0; }
+details[open] summary { margin-bottom: .2rem; }
+
+/* education */
+.edu { list-style: none; padding: 0; margin: 0; }
+.edu li { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: baseline; padding: .55rem 0; border-top: 1px solid var(--rule); }
+.edu li:first-child { border-top: 0; }
+.edu .yr { font: 500 1rem var(--label); color: var(--muted); }
+
+/* CV download */
+.cv-form { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1rem; margin: .4rem 0 .6rem; }
+.cv-form button { font: 600 1rem/1 var(--label); letter-spacing: .01em; color: #fff; background: var(--green); border: 1.5px solid var(--green); border-radius: 5px; padding: .75rem 1.2rem; cursor: pointer; }
+.cv-form button:hover { background: var(--green-dark); }
+.cv-form button:disabled { background: #8fa198; border-color: #8fa198; cursor: wait; }
+.meta { color: var(--muted); font-size: .95rem; }
+
+.contact-email { font-size: 1.25rem; font-weight: 500; }
+footer { margin: 3rem 0 0; padding: 1.2rem 0 2.5rem; border-top: 1px solid var(--rule); color: var(--muted); font: 500 .95rem var(--label); }
+
+@media (max-width: 44rem) {
+  .hero { padding-top: 2.2rem; }
+  .hero-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+  .portrait { width: 116px; height: 116px; }
+  .projects { grid-template-columns: 1fr; }
+  dl.methods { grid-template-columns: 1fr; gap: .1rem; }
+  dl.methods dd { margin-bottom: .7rem; }
+}
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <div class="masthead">
-      <img class="portrait" src="images/james-keppeler.jpg" alt="Portrait of James G. Keppeler" width="112" height="112">
-      <div>
-        <h1>James G. Keppeler</h1>
-        <p class="role">PhD Candidate in Anthropology, University of Kentucky · Digital archaeology, 3D scanning &amp; micro-CT · GIS &amp; remote sensing</p>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <img class="portrait" src="images/james-keppeler.jpg" alt="Portrait of James G. Keppeler" width="150" height="150">
+    <div>
+      <h1>James G. Keppeler</h1>
+      <p class="role">PhD candidate in anthropology, University of Kentucky. Digital archaeology, 3D documentation, micro-CT and geophysical survey.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="mailto:james.keppeler@uky.edu">Email</a>
+        <a class="btn btn-line" href="#cv">CV</a>
       </div>
+      <ul class="profiles" aria-label="Research profiles">
+        <li><a href="https://orcid.org/0000-0003-3291-8484" rel="me">ORCID</a></li>
+        <li><a href="https://scholar.google.com/citations?user=OpdtaDMAAAAJ" rel="me">Google Scholar</a></li>
+        <li><a href="https://www.linkedin.com/in/james-keppeler/" rel="me">LinkedIn</a></li>
+        <li><a href="https://www.researchgate.net/profile/James-Keppeler" rel="me">ResearchGate</a></li>
+      </ul>
     </div>
-    <nav aria-label="Profiles">
-      <a href="https://orcid.org/0000-0003-3291-8484" rel="me">ORCID</a>
-      <a href="https://scholar.google.com/citations?user=OpdtaDMAAAAJ" rel="me">Google Scholar</a>
-      <a href="https://www.linkedin.com/in/james-keppeler/" rel="me">LinkedIn</a>
-      <a href="https://www.researchgate.net/profile/James-Keppeler" rel="me">ResearchGate</a>
-      <a href="#cv">CV</a>
-      <a href="mailto:james.keppeler@uky.edu">Email</a>
-    </nav>
-  </header>
+  </div>
+</header>
+<svg class="strata" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0 H1200 V44 H0 Z" fill="#4f4337"/><path d="M0 10 L30 10 L60 9 L90 10 L120 10 L150 8 L180 7 L210 5 L240 6 L270 7 L300 8 L330 8 L360 8 L390 7 L420 8 L450 10 L480 12 L510 12 L540 12 L570 11 L600 9 L630 10 L660 10 L690 10 L720 9 L750 8 L780 7 L810 5 L840 7 L870 8 L900 8 L930 8 L960 7 L990 7 L1020 8 L1050 11 L1080 12 L1110 12 L1140 11 L1170 10 L1200 9 L1200 44 L0 44 Z" fill="#7a6249"/><path d="M0 15 L30 15 L60 16 L90 18 L120 20 L150 20 L180 19 L210 19 L240 18 L270 20 L300 21 L330 21 L360 20 L390 17 L420 17 L450 17 L480 17 L510 18 L540 17 L570 16 L600 15 L630 15 L660 16 L690 19 L720 20 L750 19 L780 19 L810 18 L840 20 L870 21 L900 22 L930 21 L960 19 L990 17 L1020 17 L1050 17 L1080 18 L1110 17 L1140 16 L1170 15 L1200 15 L1200 44 L0 44 Z" fill="#9b6c3e"/><path d="M0 30 L30 30 L60 29 L90 27 L120 28 L150 29 L180 30 L210 29 L240 27 L270 25 L300 24 L330 24 L360 26 L390 27 L420 25 L450 25 L480 25 L510 26 L540 28 L570 29 L600 29 L630 28 L660 28 L690 28 L720 29 L750 30 L780 29 L810 28 L840 26 L870 25 L900 24 L930 26 L960 26 L990 26 L1020 26 L1050 24 L1080 25 L1110 26 L1140 29 L1170 29 L1200 29 L1200 44 L0 44 Z" fill="#b8a487"/><path d="M0 37 L30 36 L60 35 L90 35 L120 36 L150 36 L180 36 L210 34 L240 33 L270 32 L300 32 L330 33 L360 34 L390 34 L420 33 L450 34 L480 35 L510 36 L540 38 L570 37 L600 37 L630 36 L660 36 L690 37 L720 37 L750 36 L780 36 L810 34 L840 32 L870 32 L900 33 L930 34 L960 35 L990 34 L1020 33 L1050 33 L1080 35 L1110 36 L1140 38 L1170 38 L1200 37 L1200 44 L0 44 Z" fill="#c9c5bb"/><ellipse cx="396" cy="31.7" rx="2.4" ry="1.7" fill="#8f8a80"/><ellipse cx="1182" cy="39.2" rx="2.4" ry="1.7" fill="#8f8a80"/><ellipse cx="982" cy="37.9" rx="1.5" ry="1.0" fill="#8f8a80"/><ellipse cx="621" cy="33.3" rx="1.2" ry="0.8" fill="#8f8a80"/><ellipse cx="34" cy="32.4" rx="1.5" ry="1.1" fill="#8f8a80"/><ellipse cx="831" cy="40.5" rx="1.8" ry="1.3" fill="#8f8a80"/><ellipse cx="1124" cy="40.9" rx="2.6" ry="1.9" fill="#8f8a80"/><ellipse cx="438" cy="31.6" rx="1.5" ry="1.0" fill="#8f8a80"/><ellipse cx="236" cy="31.5" rx="2.1" ry="1.5" fill="#8f8a80"/><ellipse cx="1080" cy="39.1" rx="1.9" ry="1.3" fill="#8f8a80"/><ellipse cx="784" cy="38.6" rx="1.3" ry="0.9" fill="#8f8a80"/><ellipse cx="793" cy="39.9" rx="2.3" ry="1.7" fill="#8f8a80"/><ellipse cx="900" cy="34.7" rx="1.4" ry="1.0" fill="#8f8a80"/><ellipse cx="947" cy="33.0" rx="2.4" ry="1.7" fill="#8f8a80"/><ellipse cx="1166" cy="33.8" rx="1.7" ry="1.2" fill="#8f8a80"/><ellipse cx="1136" cy="37.7" rx="1.4" ry="1.0" fill="#8f8a80"/><ellipse cx="152" cy="30.8" rx="2.5" ry="1.8" fill="#8f8a80"/><ellipse cx="968" cy="30.8" rx="2.4" ry="1.7" fill="#8f8a80"/><ellipse cx="1176" cy="36.9" rx="1.7" ry="1.2" fill="#8f8a80"/><ellipse cx="658" cy="30.6" rx="1.1" ry="0.8" fill="#8f8a80"/><ellipse cx="1165" cy="36.8" rx="1.9" ry="1.4" fill="#8f8a80"/><ellipse cx="1120" cy="34.2" rx="2.5" ry="1.8" fill="#8f8a80"/><ellipse cx="991" cy="31.5" rx="1.5" ry="1.1" fill="#8f8a80"/><ellipse cx="352" cy="31.9" rx="2.0" ry="1.4" fill="#8f8a80"/><ellipse cx="311" cy="34.0" rx="1.3" ry="0.9" fill="#8f8a80"/><ellipse cx="1092" cy="33.2" rx="1.8" ry="1.3" fill="#8f8a80"/><ellipse cx="700" cy="39.9" rx="1.8" ry="1.3" fill="#8f8a80"/><ellipse cx="1101" cy="35.0" rx="1.9" ry="1.4" fill="#8f8a80"/><ellipse cx="628" cy="29.2" rx="1.8" ry="1.3" fill="#8f8a80"/><ellipse cx="220" cy="29.0" rx="2.4" ry="1.7" fill="#8f8a80"/><ellipse cx="207" cy="34.7" rx="2.2" ry="1.6" fill="#8f8a80"/><ellipse cx="668" cy="32.9" rx="1.9" ry="1.4" fill="#8f8a80"/><ellipse cx="667" cy="38.4" rx="1.3" ry="0.9" fill="#8f8a80"/><ellipse cx="672" cy="32.0" rx="1.5" ry="1.1" fill="#8f8a80"/><ellipse cx="927" cy="35.1" rx="2.0" ry="1.4" fill="#8f8a80"/><ellipse cx="912" cy="39.9" rx="1.8" ry="1.3" fill="#8f8a80"/><ellipse cx="735" cy="35.1" rx="1.9" ry="1.4" fill="#8f8a80"/><ellipse cx="831" cy="34.4" rx="1.9" ry="1.4" fill="#8f8a80"/><ellipse cx="574" cy="40.3" rx="2.2" ry="1.6" fill="#8f8a80"/><ellipse cx="1052" cy="40.3" rx="1.5" ry="1.1" fill="#8f8a80"/><ellipse cx="671" cy="40.3" rx="2.4" ry="1.7" fill="#8f8a80"/><ellipse cx="165" cy="30.5" rx="1.8" ry="1.3" fill="#8f8a80"/><ellipse cx="87" cy="31.9" rx="1.2" ry="0.9" fill="#8f8a80"/><ellipse cx="803" cy="38.4" rx="2.5" ry="1.8" fill="#8f8a80"/><ellipse cx="185" cy="37.6" rx="2.1" ry="1.5" fill="#8f8a80"/><ellipse cx="172" cy="39.6" rx="2.6" ry="1.9" fill="#8f8a80"/></svg>
 
+<main class="wrap">
   <section aria-labelledby="about">
     <h2 id="about">About</h2>
-    <p>James G. Keppeler is a PhD candidate in anthropology at the University of Kentucky (expected May 2027). He works in the Human Evolution and Virtual Archaeology (HEVA) Lab. He is also an NSF-funded graduate trainee at EduceLab, the university's heritage-science facility, and an authorized operator of its Waygate phoenix v|tome|x M300 micro-CT.</p>
-    <p>His dissertation, "Missed Connection: Surigao, Interregional Connectivity, and the Spread of Agriculture," tests competing models for the spread of agriculture in Island Southeast Asia. In 2024–25 he directed a four-month excavation and international field school at Kandingan Cave, Surigao del Norte, as part of his Wenner-Gren Foundation–funded project "Unearthing Mindanao." He is also developing non-destructive micro-CT methods for detecting rice phytoliths in ceramics.</p>
-    <p>His digital-archaeology work includes 3D documentation of Late Archaic footprint trackways at Helms Deep Cave, Tennessee, and a ground-penetrating radar and LiDAR survey of the Revolutionary War fort at Butts Hill, Rhode Island.</p>
+    <div class="text">
+      <p>James G. Keppeler is a PhD candidate in anthropology at the University of Kentucky (expected May 2027), working in the Human Evolution and Virtual Archaeology (HEVA) Lab and as an NSF-funded graduate trainee at EduceLab, the university's heritage-science facility.</p>
+      <p>His dissertation, "Missed Connection: Surigao, Interregional Connectivity, and the Spread of Agriculture," tests competing models for the spread of agriculture in Island Southeast Asia. He is also developing non-destructive micro-CT methods for detecting rice phytoliths in ceramics.</p>
+    </div>
+    <ul class="tags" aria-label="Research areas">
+      <li>Island Southeast Asia</li>
+      <li>Origins of agriculture</li>
+      <li>Digital archaeology</li>
+      <li>3D documentation</li>
+      <li>Micro-CT</li>
+      <li>Ground-penetrating radar and LiDAR</li>
+      <li>Heritage science</li>
+    </ul>
   </section>
 
   <section aria-labelledby="projects">
     <h2 id="projects">Selected projects</h2>
-
-    <h3>Kandingan Cave excavation and field school, Surigao del Norte, Philippines <span class="when">2024–25</span></h3>
-    <p>Directed a four-month excavation and international field school within the Wenner-Gren Foundation–funded project "Unearthing Mindanao," in partnership with six Philippine institutions and agencies. Field-school students were trained in excavation and in Artec 3D scanning, and nearly the entire excavation area was recorded in 3D.</p>
-    <figure>
-      <img src="images/kandingan-scanning.jpg" alt="Handheld 3D scanning of an excavation unit inside Kandingan Cave" width="480" height="319" loading="lazy">
-      <figcaption>3D scanning an excavation unit with an Artec Leo.</figcaption>
-    </figure>
-
-    <h3>Butts Hill Fort, Portsmouth, Rhode Island <span class="when">2024–25</span></h3>
-    <p>Co-led a ground-penetrating radar survey of the Revolutionary War fort and combined it with state LiDAR data and historical maps. The survey located shallow buried features matching the dimensions and orientation of the plan of the 1777 British barracks. The results are published in <a href="https://doi.org/10.3390/heritage8100430"><em>Heritage</em> (2025)</a>, with James as first author.</p>
-
-    <h3>Helms Deep Cave, Tennessee <span class="when">2024</span></h3>
-    <p>Led the 3D documentation of Late Archaic footprint trackways with structured-light scanning; the work was presented at the 2024 National Speleological Society Convention.</p>
-
-    <h3>Micro-CT at EduceLab, University of Kentucky <span class="when">2025–present</span></h3>
-    <p>Authorized operator of the Waygate phoenix v|tome|x M300 micro-CT since February 2025: scanning, reconstruction and analysis for lab projects and outside clients, and training of new users. Current method development concerns the non-destructive detection of rice phytoliths in archaeological ceramics.</p>
+    <div class="projects">
+      <article class="project">
+        <div class="project-visual"><img class="lift" src="images/escalon-cave.jpg" alt="James Keppeler checking a spirit level during excavation at Escalon Cave, Surigao del Norte" width="900" height="519" loading="lazy"></div>
+        <div class="project-body">
+          <h3>Kandingan Cave, Surigao del Norte, Philippines</h3>
+          <p class="when">2024–25</p>
+          <p>Directed a four-month excavation and international field school within the Wenner-Gren Foundation–funded project "Unearthing Mindanao," in partnership with six Philippine institutions and agencies. Nearly the entire excavation area was recorded in 3D.</p>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project-visual map"><img class="contain" src="images/butts-hill-south.jpg" alt="The southern part of Butts Hill Fort: the 1777 Clinton plan, including the barracks, overlaid on LiDAR terrain data" width="760" height="513" loading="lazy"></div>
+        <div class="project-body">
+          <h3>Butts Hill Fort, Portsmouth, Rhode Island</h3>
+          <p class="when">2024–25</p>
+          <p>Co-led a ground-penetrating radar survey combined with LiDAR and historical maps; it located buried features matching the dimensions and orientation of the 1777 British barracks plan. Published in <a href="https://doi.org/10.3390/heritage8100430"><em>Heritage</em> (2025)</a>.</p>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project-visual"><img src="images/helms-deep-scanning.jpg" alt="James Keppeler operating a handheld 3D scanner over human trackways on the floor of Helms Deep Cave, lit by headlamp" width="1000" height="750" loading="lazy"></div>
+        <div class="project-body">
+          <h3>Helms Deep Cave, Tennessee</h3>
+          <p class="when">2024</p>
+          <p>Led the structured-light 3D documentation of Late Archaic footprint trackways, presented at the 2024 National Speleological Society Convention.</p>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project-visual dark"><img class="contain" src="images/microct-sherd.webp" alt="Micro-CT volume rendering of a decorated ceramic sherd" width="820" height="340" loading="lazy"></div>
+        <div class="project-body">
+          <h3>Micro-CT at EduceLab, University of Kentucky</h3>
+          <p class="when">2025–present</p>
+          <p>Authorized operator of the Waygate phoenix v|tome|x M300 micro-CT since February 2025: scanning, reconstruction and analysis for lab projects and outside clients, and training of new users.</p>
+        </div>
+      </article>
+    </div>
   </section>
 
   <section aria-labelledby="methods">
@@ -192,40 +279,77 @@
 
   <section aria-labelledby="publications">
     <h2 id="publications">Publications</h2>
-    <ul class="plain">
-      <li class="pub"><strong>Keppeler, J.G.</strong>, Rodriguez, M., Koontz, S., Wise, A., Mink, P., Crothers, G., Murphy, P.R., Robertson, J.K., Reyes-Centeno, H., Uhl, A. 2025. Remote sensing of American Revolutionary War fortification at Butts Hill (Portsmouth, Rhode Island). <span class="venue">Heritage</span> 8(10): 430. <a href="https://doi.org/10.3390/heritage8100430">doi:10.3390/heritage8100430</a></li>
-      <li class="pub">Göldner, D., <strong>Keppeler, J.</strong> 2025. Digital surface modeling of two human mummified remains at the Rudolf-Virchow Collection using 3D photogrammetry and Artec scanning. <span class="venue">Mitteilungen der Berliner Gesellschaft für Anthropologie, Ethnologie und Urgeschichte</span> 45: 69–85. <a href="https://doi.org/10.30819/mbgaeu.45.5">doi:10.30819/mbgaeu.45.5</a></li>
-      <li class="pub">Napora, K., Crothers, G., Hadden, C., Guerre, L., Waldman, L., Reyes-Centeno, H., <strong>Keppeler, J.</strong>, Imler, M., Jakaitis, E., Metz, A., Mink, P. 2023. Multi-method analysis of a historic wooden trough from Kentucky, USA: a case study in corroborating artifact oral histories with heritage science. <span class="venue">Heritage Science</span> 11: 235. <a href="https://doi.org/10.1186/s40494-023-01075-3">doi:10.1186/s40494-023-01075-3</a></li>
+    <ul class="refs">
+      <li>
+        <p class="ref-title">Remote sensing of American Revolutionary War fortification at Butts Hill (Portsmouth, Rhode Island)</p>
+        <p class="ref-meta"><strong>Keppeler, J.G.</strong>, Rodriguez, M., Koontz, S., Wise, A., Mink, P., Crothers, G., Murphy, P.R., Robertson, J.K., Reyes-Centeno, H., Uhl, A. 2025. <em>Heritage</em> 8(10): 430. <a href="https://doi.org/10.3390/heritage8100430">doi:10.3390/heritage8100430</a></p>
+      </li>
+      <li>
+        <p class="ref-title">Digital surface modeling of two human mummified remains at the Rudolf-Virchow Collection using 3D photogrammetry and Artec scanning</p>
+        <p class="ref-meta">Göldner, D., <strong>Keppeler, J.</strong> 2025. <em>Mitteilungen der Berliner Gesellschaft für Anthropologie, Ethnologie und Urgeschichte</em> 45: 69–85. <a href="https://doi.org/10.30819/mbgaeu.45.5">doi:10.30819/mbgaeu.45.5</a></p>
+      </li>
+      <li>
+        <p class="ref-title">Multi-method analysis of a historic wooden trough from Kentucky, USA: a case study in corroborating artifact oral histories with heritage science</p>
+        <p class="ref-meta">Napora, K., Crothers, G., Hadden, C., Guerre, L., Waldman, L., Reyes-Centeno, H., <strong>Keppeler, J.</strong>, Imler, M., Jakaitis, E., Metz, A., Mink, P. 2023. <em>Heritage Science</em> 11: 235. <a href="https://doi.org/10.1186/s40494-023-01075-3">doi:10.1186/s40494-023-01075-3</a></p>
+      </li>
     </ul>
     <p class="meta">Full record, including posters and talks: <a href="https://orcid.org/0000-0003-3291-8484">ORCID 0000-0003-3291-8484</a>.</p>
   </section>
 
   <section aria-labelledby="talks">
     <h2 id="talks">Talks and posters</h2>
-    <ul class="plain">
-      <li><strong>Keppeler, J.G.</strong>, et al. 2026. Inked in 3D: Surface modelling and image enhancement of a tattooed human mummified individual from Benguet, Philippines. Poster, CAA 2026, University of Vienna.</li>
-      <li><strong>Keppeler, J.G.</strong>, et al. 2026. UKinSPIRE: Inspiring community archaeology and heritage science in the Philippines. Poster, Second Global Fair, University of Kentucky International Center.</li>
-      <li><strong>Keppeler, J.G.</strong> 2025. Unearthing Mindanao: Early results from Kandingan Cave excavations. Paper, OCSEAN Conference, Bali.</li>
-      <li>Crothers, G. (presenter), <strong>Keppeler, J.</strong>, Benítez, D., Reyes-Centeno, H. 2024. 3-Dimensional scanning of human trackways in Helms Deep Cave. National Speleological Society Convention, Sewanee, Tennessee.</li>
-      <li><strong>Keppeler, J.G.</strong>, et al. 2024. Classrooms to caves: Community and collaborative approaches in the archaeology of the southern Philippines. Poster, UNITE Research Showcase, University of Kentucky.</li>
-      <li>Sesma, E., <strong>Keppeler, J.</strong> 2023. Digging close to home: An archaeological field school in the university's back yard. Poster, Society for Historical Archaeology, Lisbon.</li>
-      <li><strong>Keppeler, J.G.</strong> 2022. Invited lectures (Digitization as heritage preservation; Global dental phenomics; Digital archaeology II), OCSEAN Summer School, Uppsala.</li>
+    <ul class="refs">
+      <li>
+        <p class="ref-title">Inked in 3D: Surface modelling and image enhancement of a tattooed human mummified individual from Benguet, Philippines</p>
+        <p class="ref-meta"><strong>Keppeler, J.G.</strong>, et al. 2026. Poster, CAA 2026, University of Vienna.</p>
+      </li>
+      <li>
+        <p class="ref-title">UKinSPIRE: Inspiring community archaeology and heritage science in the Philippines</p>
+        <p class="ref-meta"><strong>Keppeler, J.G.</strong>, et al. 2026. Poster, Second Global Fair, University of Kentucky International Center.</p>
+      </li>
+      <li>
+        <p class="ref-title">Unearthing Mindanao: Early results from Kandingan Cave excavations</p>
+        <p class="ref-meta"><strong>Keppeler, J.G.</strong> 2025. Paper, OCSEAN Conference, Bali.</p>
+      </li>
     </ul>
+    <details>
+      <summary>Show 4 earlier talks and posters</summary>
+      <ul class="refs">
+        <li>
+          <p class="ref-title">3-Dimensional scanning of human trackways in Helms Deep Cave</p>
+          <p class="ref-meta">Crothers, G. (presenter), <strong>Keppeler, J.</strong>, Benítez, D., Reyes-Centeno, H. 2024. National Speleological Society Convention, Sewanee, Tennessee.</p>
+        </li>
+        <li>
+          <p class="ref-title">Classrooms to caves: Community and collaborative approaches in the archaeology of the southern Philippines</p>
+          <p class="ref-meta"><strong>Keppeler, J.G.</strong>, et al. 2024. Poster, UNITE Research Showcase, University of Kentucky.</p>
+        </li>
+        <li>
+          <p class="ref-title">Digging close to home: An archaeological field school in the university's back yard</p>
+          <p class="ref-meta">Sesma, E., <strong>Keppeler, J.</strong> 2023. Poster, Society for Historical Archaeology, Lisbon.</p>
+        </li>
+        <li>
+          <p class="ref-title">Invited lectures: Digitization as heritage preservation; Global dental phenomics; Digital archaeology II</p>
+          <p class="ref-meta"><strong>Keppeler, J.G.</strong> 2022. OCSEAN Summer School, Uppsala.</p>
+        </li>
+      </ul>
+    </details>
   </section>
 
   <section aria-labelledby="education">
     <h2 id="education">Education</h2>
-    <ul class="plain">
-      <li>PhD, Anthropology, University of Kentucky <span class="meta">— expected May 2027</span></li>
-      <li>MA, Anthropology (en passant), University of Kentucky <span class="meta">— 2025</span></li>
-      <li>MSc, Archaeological Science, University of Tübingen, Germany <span class="meta">— 2021</span></li>
-      <li>BA, Classics, University of Minnesota <span class="meta">— 2018</span></li>
+    <ul class="edu text">
+      <li><span>PhD, Anthropology, University of Kentucky</span><span class="yr">expected May 2027</span></li>
+      <li><span>MA, Anthropology (en passant), University of Kentucky</span><span class="yr">2025</span></li>
+      <li><span>MSc, Archaeological Science, University of Tübingen, Germany</span><span class="yr">2021</span></li>
+      <li><span>BA, Classics, University of Minnesota</span><span class="yr">2018</span></li>
     </ul>
   </section>
 
   <section aria-labelledby="cv">
     <h2 id="cv">Curriculum vitae</h2>
-    <p>A PDF of the curriculum vitae is available for download. Selecting the button runs a brief automated check (Cloudflare Turnstile) that keeps the file away from automated collection.</p>
+    <div class="text">
+      <p>A PDF of the curriculum vitae is available for download. Selecting the button runs a brief automated check (Cloudflare Turnstile) that keeps the file away from automated collection.</p>
+    </div>
     <form id="cv-form" class="cv-form" action="https://keppeler-cv.pages.dev/download" method="POST">
       <button type="button" id="cv-button">Download CV (PDF)</button>
       <div id="cv-check"></div>
@@ -236,13 +360,14 @@
 
   <section aria-labelledby="contact">
     <h2 id="contact">Contact</h2>
-    <p><a href="mailto:james.keppeler@uky.edu">james.keppeler@uky.edu</a><br>
-    Department of Anthropology, University of Kentucky, Lexington, Kentucky</p>
-    <p class="meta">University pages: <a href="https://heva.as.uky.edu/content/james-keppeler">HEVA Lab</a> · <a href="https://anthropology.as.uky.edu/users/jgke225">Department of Anthropology</a> · <a href="https://uky.academia.edu/JamesKeppeler" rel="me">Academia.edu</a></p>
+    <p class="contact-email"><a href="mailto:james.keppeler@uky.edu">james.keppeler@uky.edu</a></p>
+    <p>Department of Anthropology, University of Kentucky, Lexington, Kentucky</p>
+    <p class="meta">University pages: <a href="https://heva.as.uky.edu/content/james-keppeler">HEVA Lab</a>, <a href="https://anthropology.as.uky.edu/users/jgke225">Department of Anthropology</a>. Also on <a href="https://uky.academia.edu/JamesKeppeler" rel="me">Academia.edu</a>.</p>
   </section>
 
-  <footer>Last updated December 2026.</footer>
+  <footer>Last updated December 2026. Butts Hill image: Clinton plan overlaid on LiDAR, from Keppeler et al. 2025, <em>Heritage</em> 8: 430 (CC BY). Helms Deep photograph: HEVA Lab, University of Kentucky.</footer>
 </main>
+
 <script>
 /* CV download: the Cloudflare check loads only when the button is selected.
    On success the form is sent to the gate at keppeler-cv.pages.dev, which
