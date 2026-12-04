@@ -6,6 +6,7 @@
 <title>James G. Keppeler — Digital Archaeology, 3D Scanning and Micro-CT</title>
 <meta name="description" content="James G. Keppeler is a PhD candidate in anthropology at the University of Kentucky (expected May 2027) working in digital archaeology: 3D scanning, photogrammetry, micro-CT, ground-penetrating radar and GIS.">
 <meta name="author" content="James G. Keppeler">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://jameskeppeler.github.io/">
 <meta property="og:url" content="https://jameskeppeler.github.io/">
 <meta property="og:type" content="profile">
@@ -13,6 +14,9 @@
 <meta property="og:description" content="PhD candidate in anthropology, University of Kentucky. 3D scanning, photogrammetry, micro-CT, GPR and GIS for archaeology and heritage.">
 <meta property="profile:first_name" content="James">
 <meta property="profile:last_name" content="Keppeler">
+<meta property="og:image" content="https://jameskeppeler.github.io/images/james-keppeler.jpg">
+<meta property="og:image:alt" content="Portrait of James G. Keppeler">
+<meta name="twitter:card" content="summary">
 
 <!-- Structured data (schema.org Person). Search engines and AI tools read this block directly. -->
 <script type="application/ld+json">
@@ -21,6 +25,7 @@
   "@type": "Person",
   "name": "James G. Keppeler",
   "url": "https://jameskeppeler.github.io/",
+  "image": "https://jameskeppeler.github.io/images/james-keppeler.jpg",
   "givenName": "James",
   "additionalName": "Garretson",
   "familyName": "Keppeler",
@@ -102,8 +107,16 @@
   dl.methods { display: grid; grid-template-columns: 11rem 1fr; gap: .45rem 1rem; margin: 0; }
   dl.methods dt { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: .9rem; color: var(--muted); padding-top: .15rem; }
   dl.methods dd { margin: 0; }
+  .masthead { display: flex; gap: 1.4rem; align-items: center; }
+  .portrait { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; flex: none; }
+  h3 { font-size: 1.1rem; font-weight: normal; margin: 1.6rem 0 .3rem; }
+  h3 .when { color: var(--muted); font-size: .9rem; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  figure { margin: .6rem 0 1rem; }
+  figure img { width: 100%; max-width: 30rem; height: auto; border-radius: 4px; display: block; }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: .3rem; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
   footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .85rem; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
   @media (max-width: 34rem) {
+    .masthead { flex-direction: column; align-items: flex-start; }
     dl.methods { grid-template-columns: 1fr; }
     dl.methods dd { margin-bottom: .6rem; }
   }
@@ -112,8 +125,13 @@
 <body>
 <main>
   <header>
-    <h1>James G. Keppeler</h1>
-    <p class="role">PhD Candidate in Anthropology, University of Kentucky · Digital archaeology, 3D scanning &amp; micro-CT · GIS &amp; remote sensing</p>
+    <div class="masthead">
+      <img class="portrait" src="images/james-keppeler.jpg" alt="Portrait of James G. Keppeler" width="112" height="112">
+      <div>
+        <h1>James G. Keppeler</h1>
+        <p class="role">PhD Candidate in Anthropology, University of Kentucky · Digital archaeology, 3D scanning &amp; micro-CT · GIS &amp; remote sensing</p>
+      </div>
+    </div>
     <nav aria-label="Profiles">
       <a href="https://orcid.org/0000-0003-3291-8484" rel="me">ORCID</a>
       <a href="https://scholar.google.com/citations?user=OpdtaDMAAAAJ" rel="me">Google Scholar</a>
@@ -128,6 +146,26 @@
     <p>James G. Keppeler is a PhD candidate in anthropology at the University of Kentucky (expected May 2027). He works in the Human Evolution and Virtual Archaeology (HEVA) Lab. He is also an NSF-funded graduate trainee at EduceLab, the university's heritage-science facility, and an authorized operator of its Waygate phoenix v|tome|x M300 micro-CT.</p>
     <p>His dissertation, "Missed Connection: Surigao, Interregional Connectivity, and the Spread of Agriculture," tests competing models for the spread of agriculture in Island Southeast Asia. In 2024–25 he directed a four-month excavation and international field school at Kandingan Cave, Surigao del Norte, as part of his Wenner-Gren Foundation–funded project "Unearthing Mindanao." He is also developing non-destructive micro-CT methods for detecting rice phytoliths in ceramics.</p>
     <p>His digital-archaeology work includes 3D documentation of Late Archaic footprint trackways at Helms Deep Cave, Tennessee, and a ground-penetrating radar and LiDAR survey of the Revolutionary War fort at Butts Hill, Rhode Island.</p>
+  </section>
+
+  <section aria-labelledby="projects">
+    <h2 id="projects">Selected projects</h2>
+
+    <h3>Kandingan Cave excavation and field school, Surigao del Norte, Philippines <span class="when">2024–25</span></h3>
+    <p>Directed a four-month excavation and international field school within the Wenner-Gren Foundation–funded project "Unearthing Mindanao," in partnership with six Philippine institutions and agencies. Field-school students were trained in excavation and in Artec 3D scanning, and nearly the entire excavation area was recorded in 3D.</p>
+    <figure>
+      <img src="images/kandingan-scanning.jpg" alt="Handheld 3D scanning of an excavation unit inside Kandingan Cave" width="480" height="319" loading="lazy">
+      <figcaption>3D scanning an excavation unit with an Artec Leo.</figcaption>
+    </figure>
+
+    <h3>Butts Hill Fort, Portsmouth, Rhode Island <span class="when">2024–25</span></h3>
+    <p>Co-led a ground-penetrating radar survey of the Revolutionary War fort and combined it with state LiDAR data and historical maps. The survey located shallow buried features matching the dimensions and orientation of the plan of the 1777 British barracks. The results are published in <a href="https://doi.org/10.3390/heritage8100430"><em>Heritage</em> (2025)</a>, with James as first author.</p>
+
+    <h3>Helms Deep Cave, Tennessee <span class="when">2024</span></h3>
+    <p>Led the 3D documentation of Late Archaic footprint trackways with structured-light scanning; the work was presented at the 2024 National Speleological Society Convention.</p>
+
+    <h3>Micro-CT at EduceLab, University of Kentucky <span class="when">2025–present</span></h3>
+    <p>Authorized operator of the Waygate phoenix v|tome|x M300 micro-CT since February 2025: scanning, reconstruction and analysis for lab projects and outside clients, and training of new users. Current method development concerns the non-destructive detection of rice phytoliths in archaeological ceramics.</p>
   </section>
 
   <section aria-labelledby="methods">
@@ -156,6 +194,19 @@
       <li class="pub">Napora, K., Crothers, G., Hadden, C., Guerre, L., Waldman, L., Reyes-Centeno, H., <strong>Keppeler, J.</strong>, Imler, M., Jakaitis, E., Metz, A., Mink, P. 2023. Multi-method analysis of a historic wooden trough from Kentucky, USA: a case study in corroborating artifact oral histories with heritage science. <span class="venue">Heritage Science</span> 11: 235. <a href="https://doi.org/10.1186/s40494-023-01075-3">doi:10.1186/s40494-023-01075-3</a></li>
     </ul>
     <p class="meta">Full record, including posters and talks: <a href="https://orcid.org/0000-0003-3291-8484">ORCID 0000-0003-3291-8484</a>.</p>
+  </section>
+
+  <section aria-labelledby="talks">
+    <h2 id="talks">Talks and posters</h2>
+    <ul class="plain">
+      <li><strong>Keppeler, J.G.</strong>, et al. 2026. Inked in 3D: Surface modelling and image enhancement of a tattooed human mummified individual from Benguet, Philippines. Poster, CAA 2026, University of Vienna.</li>
+      <li><strong>Keppeler, J.G.</strong>, et al. 2026. UKinSPIRE: Inspiring community archaeology and heritage science in the Philippines. Poster, Second Global Fair, University of Kentucky International Center.</li>
+      <li><strong>Keppeler, J.G.</strong> 2025. Unearthing Mindanao: Early results from Kandingan Cave excavations. Paper, OCSEAN Conference, Bali.</li>
+      <li>Crothers, G. (presenter), <strong>Keppeler, J.</strong>, Benítez, D., Reyes-Centeno, H. 2024. 3-Dimensional scanning of human trackways in Helms Deep Cave. National Speleological Society Convention, Sewanee, Tennessee.</li>
+      <li><strong>Keppeler, J.G.</strong>, et al. 2024. Classrooms to caves: Community and collaborative approaches in the archaeology of the southern Philippines. Poster, UNITE Research Showcase, University of Kentucky.</li>
+      <li>Sesma, E., <strong>Keppeler, J.</strong> 2023. Digging close to home: An archaeological field school in the university's back yard. Poster, Society for Historical Archaeology, Lisbon.</li>
+      <li><strong>Keppeler, J.G.</strong> 2022. Invited lectures (Digitization as heritage preservation; Global dental phenomics; Digital archaeology II), OCSEAN Summer School, Uppsala.</li>
+    </ul>
   </section>
 
   <section aria-labelledby="education">
