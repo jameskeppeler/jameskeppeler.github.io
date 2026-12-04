@@ -1,0 +1,43 @@
+name: Add fonts and project photos
+on:
+  push:
+    paths:
+      - ".github/workflows/add-assets.yml"
+permissions:
+  contents: write
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch web fonts (SIL Open Font License 1.1) from npm
+        run: |
+          mkdir -p fonts /tmp/f && cd /tmp/f
+          npm pack @fontsource-variable/literata@5.3.0 @fontsource/barlow-semi-condensed@5.3.0
+          for t in *.tgz; do mkdir -p "${t%.tgz}" && tar -xzf "$t" -C "${t%.tgz}"; done
+          L=fontsource-variable-literata-5.3.0/package
+          B=fontsource-barlow-semi-condensed-5.3.0/package
+          cp $L/files/literata-latin-wght-normal.woff2 $L/files/literata-latin-wght-italic.woff2 "$GITHUB_WORKSPACE/fonts/"
+          cp $B/files/barlow-semi-condensed-latin-500-normal.woff2 $B/files/barlow-semi-condensed-latin-600-normal.woff2 "$GITHUB_WORKSPACE/fonts/"
+          cp $L/LICENSE "$GITHUB_WORKSPACE/fonts/LICENSE-Literata.txt"
+          cp $B/LICENSE "$GITHUB_WORKSPACE/fonts/LICENSE-Barlow.txt"
+
+      - name: Fetch project photos from the HEVA Lab website
+        run: |
+          mkdir -p /tmp/p images
+          curl -fsSL -o /tmp/p/bhf.jpg https://heva.as.uky.edu/sites/default/files/educelab_bhf_hero.jpg
+          curl -fsSL -o /tmp/p/hd.jpg https://heva.as.uky.edu/sites/default/files/HelmsDeep_3D_scanning.jpg
+          # Butts Hill: keep the lower part of the aerial view (no logo strip), centred
+          convert /tmp/p/bhf.jpg -gravity south -crop 970x388+0+0 +repage -strip -quality 82 images/butts-hill-aerial.jpg
+          convert /tmp/p/hd.jpg -auto-orient -resize 1000x -strip -quality 80 images/helms-deep-scanning.jpg
+          identify images/butts-hill-aerial.jpg images/helms-deep-scanning.jpg
+
+      - name: Commit the files and remove this workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/add-assets.yml
+          git add fonts images
+          git commit -m "Add web fonts (OFL-1.1) and project photos from the HEVA Lab site"
+          git push
